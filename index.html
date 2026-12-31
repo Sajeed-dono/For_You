@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f1">
+  <title>Raisa's Love note</title>
+  <meta property="og:title" content="Raisa's Love note">
+  <meta name="twitter:title" content="Raisa's Love note">
+  <meta name="description" content="A little flower-filled love note for Raisa.">
+  <meta property="og:description" content="A little flower-filled love note for Raisa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500;1,600&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #503a4c;
+      --muted: #876d7a;
+      --rose: #cf6680;
+      --rose-deep: #ad4966;
+      --paper: #fffaf7;
+      --blush: #fbe8e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      background: radial-gradient(ellipse at 50% 10%, #fffdf9 0, #fff6f1 48%, #f9e7e7 100%);
+      color: var(--ink);
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    }
+    button { font: inherit; }
+    .scene { min-height: 100svh; display: grid; place-items: center; padding: 30px 18px; position: relative; isolation: isolate; }
+    .glow { position: fixed; z-index: -1; width: 44vmax; height: 44vmax; border-radius: 50%; background: #f4cbd0; filter: blur(90px); opacity: .24; top: 24%; left: 28%; pointer-events: none; }
+    .card {
+      width: min(100%, 590px); padding: clamp(32px, 8vw, 66px) clamp(23px, 7vw, 58px);
+      border: 1px solid rgba(173,73,102,.13); border-radius: 28px;
+      background: rgba(255,250,247,.84); box-shadow: 0 24px 80px rgba(115,61,78,.12), inset 0 1px #fff;
+      text-align: center; position: relative; overflow: hidden;
+      backdrop-filter: blur(10px); animation: rise .8s ease both;
+    }
+    .card::before, .card::after { content: "✿"; position: absolute; color: #d98797; opacity: .22; font-size: 52px; }
+    .card::before { left: 19px; top: 15px; transform: rotate(-16deg); }
+    .card::after { right: 18px; bottom: 13px; transform: rotate(15deg); }
+    .eyebrow { margin: 0 0 16px; color: var(--rose-deep); font: 600 11px/1.4 system-ui, sans-serif; letter-spacing: .23em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(37px, 9vw, 58px); line-height: 1.04; font-weight: 500; letter-spacing: -.045em; }
+    .intro { max-width: 390px; margin: 20px auto 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .heart { color: var(--rose); display: inline-block; animation: heartbeat 1.7s ease-in-out infinite; }
+    .choices { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 13px; margin-top: 31px; min-height: 56px; }
+    .choice { border: 0; border-radius: 999px; min-height: 52px; padding: 0 25px; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+    .choice:focus-visible { outline: 3px solid #e8a6b3; outline-offset: 4px; }
+    .yes { background: var(--rose); color: white; box-shadow: 0 8px 20px rgba(173,73,102,.24); }
+    .yes:hover { transform: translateY(-2px); background: var(--rose-deep); box-shadow: 0 11px 24px rgba(173,73,102,.3); }
+    .no-zone { position: relative; width: 125px; height: 54px; }
+    .no { position: absolute; inset: 0 auto auto 0; min-width: 112px; color: #795f6b; background: #f3e9e7; border: 1px solid #ead9d8; touch-action: manipulation; }
+    .no:hover { background: #f3e9e7; }
+    .hint { min-height: 19px; margin: 14px 0 0; color: #a1848e; font: 12px/1.5 system-ui, sans-serif; }
+    .reveal { display: none; }
+    .reveal.show { display: block; animation: rise .85s ease both; }
+    .question.hide { display: none; }
+    .bouquet { height: 112px; margin: 1px auto 15px; font-size: 58px; letter-spacing: -13px; filter: drop-shadow(0 8px 10px rgba(173,73,102,.16)); animation: sway 4s ease-in-out infinite; }
+    .reveal h1 { font-family: "Bodoni Moda", "Times New Roman", serif; font-size: clamp(38px, 9vw, 57px); font-style: italic; font-weight: 500; letter-spacing: -.035em; }
+    .letter { margin: 23px auto 0; max-width: 420px; color: #725965; font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; font-style: italic; font-weight: 500; line-height: 1.65; }
+    .letter p { margin: 0 0 20px; }
+    .letter p:last-child { margin-bottom: 0; }
+    .signoff { color: var(--rose-deep); font-style: italic; margin: 22px 0 0; font-size: 19px; }
+    .date { margin-top: 27px; color: #a1848e; font: 11px/1.5 system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    .petal { position: fixed; top: -24px; z-index: -1; pointer-events: none; animation: fall linear forwards; opacity: .72; }
+    @keyframes rise { from { opacity: 0; transform: translateY(13px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+    @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-3px); } }
+    @keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(520deg); opacity: .12; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <main class="scene">
+    <section class="card" aria-live="polite">
+      <div class="question" id="question">
+        <p class="eyebrow">A tiny question, my love</p>
+        <h1>Do you love<br>me? <span class="heart">♥</span></h1>
+        <p class="intro">I have something special to tell you.<br>But first, there’s one little answer I’m hoping for.</p>
+        <div class="choices">
+          <button class="choice yes" id="yes" type="button">I love you <span aria-hidden="true">♡</span></button>
+          <div class="no-zone" id="noZone">
+            <button class="choice no" id="no" type="button">I don’t</button>
+          </div>
+        </div>
+        <p class="hint" id="hint" aria-live="polite"></p>
+      </div>
+      <div class="reveal" id="reveal">
+        <div class="bouquet" aria-hidden="true">🌷🌸🌼🌷</div>
+        <p class="eyebrow">For my favorite person,</p>
+        <h1>Raisa, My Love <span class="heart">♥</span></h1>
+        <div class="letter" id="letter">
+          <p>I have been in awe with you since the day I met you. Your smile, your hair, your lips, your eyes, your hands... The way your smile brightens up when you eat the things you like.  I love the way I look at you, I love the way my mood my heart brightens up after seeing you. I love the way you look at me.. I love what I feel for you. If this isn't love what is it, Rapunzel?</p>
+          <p>Thank you for making my 2026 special. In 2027, I want you. I want to cherish you. Spent beautiful times with you. Give you bouquet of flowers and and... and.... Be one of the reasons that your are happy.</p>
+          <p>I love you so much Raisa ♥</p>
+        </div>
+        <p class="date">31 December · A little note for you</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const noButton = document.querySelector('#no');
+    const noZone = document.querySelector('#noZone');
+    const hint = document.querySelector('#hint');
+    const question = document.querySelector('#question');
+    const reveal = document.querySelector('#reveal');
+    let dodges = 0;
+
+    function dodge(event) {
+      if (event) event.preventDefault();
+      const bounds = noZone.getBoundingClientRect();
+      const maxX = Math.max(0, bounds.width - noButton.offsetWidth);
+      const maxY = Math.max(0, bounds.height - noButton.offsetHeight);
+      // Expand the play area vertically on narrow phones so the button can really move.
+      if (maxY < 12) noZone.style.height = '108px';
+      const h = noZone.clientHeight;
+      let x = Math.random() * maxX;
+      let y = Math.random() * Math.max(0, h - noButton.offsetHeight);
+      const currentX = parseFloat(noButton.style.left || 0);
+      if (Math.abs(x - currentX) < 45) x = Math.max(0, Math.min(maxX, maxX - x));
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+      dodges++;
+      hint.textContent = ['Hehe… try the other one 💗', 'That button is shy 🌷', 'I think you know which one 💕'][Math.min(dodges - 1, 2)];
+    }
+    noButton.addEventListener('pointerenter', dodge);
+    noButton.addEventListener('touchstart', dodge, { passive: false });
+    noButton.addEventListener('focus', dodge);
+    noButton.addEventListener('click', dodge);
+    document.querySelector('#yes').addEventListener('click', () => {
+      question.classList.add('hide');
+      reveal.classList.add('show');
+      petals();
+    });
+    function petals() {
+      const flowers = ['🌸', '🌷', '✿', '❀'];
+      for (let i = 0; i < 24; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+        petal.style.left = `${Math.random() * 100}vw`;
+        petal.style.fontSize = `${13 + Math.random() * 17}px`;
+        petal.style.animationDuration = `${7 + Math.random() * 8}s`;
+        petal.style.animationDelay = `${Math.random() * 3}s`;
+        petal.style.setProperty('--drift', `${Math.random() * 150 - 75}px`);
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 17000);
+      }
+    }
+  </script>
+</body>
+</html>
